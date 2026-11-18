@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Sable",
+      "hasCanvas": false,
+      "bodyTextLen": 474,
+      "bodyTextHash": "24ed5d9c1d815c20d7ac2178cc669df67f82dec9651f13369b1ccc57a55c3bbb",
+      "bodyTextPrefix": "SABLE Night index — cr METERED DESK Ask the dark a precise quest",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Sable",
+      "hasCanvas": false,
+      "bodyTextLen": 474,
+      "bodyTextHash": "3cd405f306e1ddd0721e370af5cf4e401923cf197ddee2c90af1f01a59659ec3",
+      "bodyTextPrefix": "SABLE Night index 8 cr METERED DESK Ask the dark a precise quest",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

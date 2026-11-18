@@ -1,0 +1,40 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Sable",
+      "hasCanvas": false,
+      "bodyTextLen": 474,
+      "bodyTextHash": "3cd405f306e1ddd0721e370af5cf4e401923cf197ddee2c90af1f01a59659ec3",
+      "bodyTextPrefix": "SABLE Night index 8 cr METERED DESK Ask the dark a precise quest",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Sable",
+      "hasCanvas": false,
+      "bodyTextLen": 474,
+      "bodyTextHash": "3cd405f306e1ddd0721e370af5cf4e401923cf197ddee2c90af1f01a59659ec3",
+      "bodyTextPrefix": "SABLE Night index 8 cr METERED DESK Ask the dark a precise quest",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: body text replaced (similar length, page start changed)"
+  ]
+}
