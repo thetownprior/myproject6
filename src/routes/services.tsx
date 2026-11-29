@@ -1,46 +1,37 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Check, Clock3, MessageSquareText, Workflow } from "lucide-react";
+import { useState } from "react";
 import { Shell } from "@/components/shell";
-import { KEEL_LATER, KEEL_OFFERS } from "@/lib/catalog";
+import { KEEL_LATER, KEEL_OFFERS, WALK } from "@/lib/catalog";
 
 export const Route = createFileRoute("/services")({ component: Page });
 
+type View = "now" | "next";
+
 function Page() {
+  const [view, setView] = useState<View>("now");
+  const [offerIndex, setOfferIndex] = useState(0);
+  const [step, setStep] = useState(0);
+  const offers = view === "now" ? KEEL_OFFERS : KEEL_LATER;
+  const active = offers[offerIndex % offers.length]!;
+  const now = view === "now";
+  const activeName = active.name;
+  const activeDetail = now ? ("detail" in active ? active.detail : "") : ("body" in active ? active.body : "");
+  const activeMeta = now ? ("who" in active ? `${active.who} ${active.price}` : "") : ("range" in active ? active.range : "");
   return (
     <Shell>
-      <main>
-        <div className="bg-paper text-paper-ink">
-          <div className="mx-auto max-w-6xl px-4 py-14">
-            <p className="text-xs tracking-[0.16em] text-keel uppercase">Keel · Services</p>
-            <h1 className="display mt-3 text-4xl sm:text-5xl">Eight ideas. Two for sale.</h1>
-            <p className="mt-4 max-w-2xl text-paper-mute">The portfolio stays intact. Launching all eight at once would mean none of them are watched. Reviews, routing, invoices, inbox drafts, summaries, and a site qualifier are specified so they can be added after the first two are stable.</p>
-            <h2 className="mt-12 text-sm tracking-[0.14em] uppercase">Offered now</h2>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {KEEL_OFFERS.map((o) => (
-                <article key={o.id} className="rounded-2xl border border-paper-line bg-white/70 p-5">
-                  <h3 className="display text-2xl">{o.name}</h3>
-                  <p className="mt-2 font-medium">{o.blurb}</p>
-                  <p className="mt-2 text-sm text-paper-mute">{o.detail}</p>
-                  <p className="mt-3 text-sm">{o.who}</p>
-                  <p className="mt-3 text-sm">{o.price}</p>
-                  <Link to="/contact" className="mt-4 inline-flex text-sm underline">Ask about this</Link>
-                </article>
-              ))}
-            </div>
-            <h2 className="mt-12 text-sm tracking-[0.14em] uppercase">Designed, not offered yet</h2>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {KEEL_LATER.map((o) => (
-                <article key={o.name} className="rounded-2xl border border-dashed border-paper-line p-5">
-                  <p className="text-xs text-keel">Not for sale yet</p>
-                  <h3 className="mt-1 font-medium">{o.name}</h3>
-                  <p className="mt-2 text-sm text-paper-mute">{o.body}</p>
-                  <p className="mt-2 text-sm">{o.range}</p>
-                </article>
-              ))}
-            </div>
-            <p className="mt-10 text-sm"><Link to="/pay" className="underline">Pay a deposit only after a written scope</Link></p>
-          </div>
-        </div>
+      <main className="bg-paper text-paper-ink">
+        <section className="relative overflow-hidden border-b border-paper-line"><div className="section-shell py-20 sm:py-28"><div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end"><div><p className="eyebrow text-keel">Keel · small systems, watched</p><h1 className="display mt-5 text-5xl leading-[0.96] sm:text-6xl">Two offers for sale. Six more ideas on the bench.</h1><p className="mt-6 max-w-xl text-lg leading-8 text-paper-mute">Keel builds the small automations a busy shop can actually understand: clear triggers, approved wording, a person in the loop, and a log when something goes wrong.</p><div className="mt-8 flex flex-wrap gap-3"><Link to="/contact" className="button-primary bg-keel text-paper hover:bg-[#d26847]">Talk through the fit <ArrowRight className="size-4" /></Link><Link to="/pricing" className="button-secondary border-paper-line text-paper-ink">See planning prices</Link></div></div><div className="rounded-[1.7rem] border border-paper-line bg-white/60 p-3 shadow-2xl"><div className="rounded-[1.25rem] bg-paper-ink p-5 text-paper sm:p-7"><div className="flex items-center justify-between text-xs text-paper-mute"><span>Keel control room</span><span className="inline-flex items-center gap-2"><span className="status-dot" /> watched</span></div><div className="mt-10 grid grid-cols-3 gap-2"><Metric label="Offers live" value="02" /><Metric label="Not yet" value="06" /><Metric label="Voice bots" value="0" /></div><div className="mt-8 border-t border-white/10 pt-5"><p className="text-xs uppercase tracking-[0.16em] text-paper-mute">Working rule</p><p className="display mt-3 text-3xl">If it cannot be explained, it does not ship.</p></div></div></div></div></div></section>
+
+        <section className="section-shell py-20 sm:py-28"><div className="grid gap-10 lg:grid-cols-[0.65fr_1.35fr] lg:items-start"><div><p className="eyebrow text-keel">Explore the bench</p><h2 className="display mt-4 text-4xl">Make the page change with the offer.</h2><p className="mt-5 text-sm leading-7 text-paper-mute">Current offers are priced as planning ranges. Future ideas are deliberately labeled as not for sale yet.</p><div className="tab-row mt-7" role="tablist"><button type="button" role="tab" aria-selected={view === "now"} className="tab-button border-paper-line" onClick={() => { setView("now"); setOfferIndex(0); }}>Offered now</button><button type="button" role="tab" aria-selected={view === "next"} className="tab-button border-paper-line" onClick={() => { setView("next"); setOfferIndex(0); }}>Designed next</button></div></div><div key={`${view}-${offerIndex}`} className="swap-in"><div className="grid gap-3 sm:grid-cols-2">{offers.map((item, index) => <button key={("id" in item ? item.id : item.name)} type="button" onClick={() => setOfferIndex(index)} className={`rounded-[1.15rem] border p-5 text-left transition-colors ${index === offerIndex % offers.length ? "border-keel bg-white/70" : "border-paper-line bg-white/35 hover:border-paper-ink/40"}`}><span className="flex items-center justify-between gap-3"><span className="grid size-9 place-items-center rounded-lg bg-paper-ink text-paper">{now ? <MessageSquareText className="size-4" /> : <Clock3 className="size-4" />}</span><span className="text-xs uppercase tracking-[0.12em] text-keel">{now ? "Live" : "Bench"}</span></span><h3 className="mt-6 font-medium">{item.name}</h3><p className="mt-2 text-sm leading-6 text-paper-mute">{now ? ("blurb" in item ? item.blurb : "") : ("body" in item ? item.body : "")}</p></button>)}</div><article className="mt-4 rounded-[1.7rem] bg-paper-ink p-6 text-paper sm:p-8"><div className="flex items-start justify-between gap-4"><div><p className="text-xs uppercase tracking-[0.15em] text-paper-mute">{now ? "Selected offer" : "Design note"}</p><h3 className="display mt-3 text-4xl">{activeName}</h3></div><Workflow className="size-6 text-keel" /></div><p className="mt-5 max-w-2xl text-sm leading-7 text-paper/75">{activeDetail}</p><p className="mt-5 border-t border-white/10 pt-4 text-sm text-paper-mute">{activeMeta}</p><Link to="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-paper">Ask about this one <ArrowRight className="size-4" /></Link></article></div></div></section>
+
+        <section className="border-y border-paper-line bg-white/35"><div className="section-shell py-20 sm:py-28"><div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start"><div><p className="eyebrow text-keel">Live walkthrough</p><h2 className="display mt-4 text-4xl">A missed call, made legible.</h2><p className="mt-5 text-sm leading-7 text-paper-mute">This is a demonstration with invented names and an invented phone number. It is not a customer result.</p></div><div className="rounded-[1.7rem] bg-paper-ink p-4 text-paper"><div className="rounded-[1.25rem] border border-white/10 bg-black/25 p-5 sm:p-7"><p className="text-xs text-paper-mute">North & Pine · fictional shop · 6:42 pm</p><div key={step} className="swap-in mt-12 min-h-40"><p className="text-xs uppercase tracking-[0.15em] text-paper-mute">Step {String(step + 1).padStart(2, "0")}</p><h3 className="display mt-3 text-3xl">{WALK[step]!.t}</h3><p className="mt-3 max-w-lg text-sm leading-6 text-paper/75">{WALK[step]!.d}</p></div><div className="mt-8 grid gap-2 sm:grid-cols-5">{WALK.map((item, index) => <button key={item.t} type="button" onClick={() => setStep(index)} className={`min-h-11 rounded-lg border px-2 text-xs ${step === index ? "border-keel bg-keel text-paper" : "border-white/10 text-paper-mute hover:border-white/30"}`}>0{index + 1}</button>)}</div></div></div></div></div></section>
+
+        <section className="section-shell py-20 sm:py-28"><div className="grid gap-8 md:grid-cols-3"><TrustCard icon={<Check className="size-4" />} title="Approved wording" text="Messages are written with you. Nothing improvises its way into the world." /><TrustCard icon={<Clock3 className="size-4" />} title="Clear boundaries" text="A monthly plan has a cap. A new system is a new scope." /><TrustCard icon={<Workflow className="size-4" />} title="Readable logs" text="When something fails, a person hears about it. The system does not disappear." /></div><p className="mt-10 text-sm text-paper-mute">Keel is a provisional practice. No client results are claimed. n8n is a trademark of its owners; Keel is not an official partner.</p></section>
       </main>
     </Shell>
   );
 }
+
+function Metric({ label, value }: { label: string; value: string }) { return <div className="rounded-lg border border-white/10 bg-white/5 p-3"><p className="display text-2xl text-keel">{value}</p><p className="mt-1 text-[0.62rem] uppercase tracking-[0.13em] text-paper-mute">{label}</p></div>; }
+function TrustCard({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) { return <article className="rounded-[1.15rem] border border-paper-line bg-white/45 p-5"><span className="grid size-9 place-items-center rounded-lg bg-paper-ink text-paper">{icon}</span><h3 className="mt-6 font-medium">{title}</h3><p className="mt-2 text-sm leading-6 text-paper-mute">{text}</p></article>; }

@@ -1,37 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Building2, CarFront, Cross, Hammer, Phone } from "lucide-react";
+import { useState } from "react";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/industries")({ component: Page });
-
 const ROWS = [
-  ["Home services", "Plumbing, HVAC, electrical, and landscaping. The offer is missed-call text-back first, estimate follow-up second."],
-  ["Auto and repair shops", "The phone rings while the bay is full. The first system is a text and a booking link, not a new shop-management product."],
-  ["Dental and clinics", "Only where the practice already has a lawful way to text patients. No medical advice is generated. Appointment content stays inside their existing system."],
-  ["Contractors who estimate", "Builders and specialty trades that send quotes and then get busy. Follow-up is the first system if the phone is already covered."],
+  { id: "trades", icon: <Hammer className="size-5" />, title: "Home services", summary: "The phone rings while the work is in motion.", body: "Plumbing, HVAC, electrical, and landscaping. Missed-call text-back first, estimate follow-up second — with the wording and permission rules written down." },
+  { id: "shops", icon: <CarFront className="size-5" />, title: "Auto + repair shops", summary: "The bay is full. The next customer still needs a path.", body: "A practical text and booking link, not a new shop-management product. Network and floor systems stay with Seraphtek commercial IT." },
+  { id: "clinics", icon: <Cross className="size-5" />, title: "Dental + clinics", summary: "Only where the permission and existing systems are clear.", body: "No medical advice is generated. Appointment content stays inside the systems the practice already uses, and any texting needs an appropriate lawful path." },
+  { id: "contractors", icon: <Building2 className="size-5" />, title: "Estimating contractors", summary: "The quote went out. The week got busy.", body: "Estimate follow-up for builders, landscapers, and specialty trades. The sequence stops when someone replies or you mark the job won or lost." },
 ];
-
 function Page() {
-  return (
-    <Shell>
-      <main className="bg-paper text-paper-ink">
-        <div className="mx-auto max-w-3xl px-4 py-14">
-          <p className="text-xs tracking-[0.16em] text-keel uppercase">Keel · Industries</p>
-          <h1 className="display mt-3 text-4xl">Phone-led businesses, Maine first.</h1>
-          <p className="mt-4 text-paper-mute">The SBA’s 2025 Maine profile counts 160,215 small businesses, 99.2% of Maine businesses, employing 290,518 people. Construction is the largest small-business industry in that profile, with 24,122 firms. That is why the first offers are built for trades that live on the phone and on estimates. It is not a claim that those firms are waiting to buy.</p>
-          <p className="mt-3 text-sm text-paper-mute">Source: U.S. Small Business Administration, Office of Advocacy, 2025 Small Business Profile: Maine, published June 30, 2025. Counts mix Census nonemployer statistics and Statistics of U.S. Businesses; see the profile for vintages. National work is accepted when the phone system, calendar, and permission to text are straightforward. There is no office claimed in a specific Maine town yet.</p>
-          <div className="mt-8 space-y-5">
-            {ROWS.map(([t, d]) => (
-              <article key={t}>
-                <h2 className="font-medium">{t}</h2>
-                <p className="mt-1 text-sm text-paper-mute">{d}</p>
-              </article>
-            ))}
-          </div>
-          <h2 className="mt-8 font-medium">Not the first customers</h2>
-          <p className="mt-1 text-sm text-paper-mute">Enterprise IT departments, anyone who needs a custom app, and anyone asking for review gating or automatic payments. Those are a mismatch. Shops that need the network itself fixed — that is Seraphtek, on the commercial page, not a Keel workflow.</p>
-          <Link to="/contact" className="mt-6 inline-flex underline">Say what you do and which offer fits</Link>
-        </div>
-      </main>
-    </Shell>
-  );
+  const [selected, setSelected] = useState("trades");
+  const active = ROWS.find((item) => item.id === selected) ?? ROWS[0];
+  return <Shell><main className="bg-paper text-paper-ink"><section className="border-b border-paper-line"><div className="section-shell py-20 sm:py-28"><p className="eyebrow text-keel">Keel · where the fit is clearest</p><h1 className="display mt-5 max-w-4xl text-5xl leading-[0.96] sm:text-6xl">Phone-led businesses, Maine first.</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-paper-mute">The first offers are built for businesses that live on calls, estimates, and the thin space between “we’ll get back to you” and actually doing it.</p><div className="mt-6 inline-flex items-center gap-2 text-sm text-paper-mute"><Phone className="size-4 text-keel" /> Fit work elsewhere in the United States when the tools and permission are straightforward.</div></div></section><section className="section-shell py-20 sm:py-28"><div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-start"><div><p className="eyebrow text-keel">Pick a business shape</p><h2 className="display mt-4 text-4xl">The example on screen changes with your choice.</h2><p className="mt-5 text-sm leading-7 text-paper-mute">These are fit signals, not a claim that any industry is waiting to buy.</p></div><div className="grid gap-3 sm:grid-cols-2">{ROWS.map((item) => <button key={item.id} type="button" onClick={() => setSelected(item.id)} className={`rounded-[1.15rem] border p-5 text-left transition-colors ${item.id === selected ? "border-keel bg-white/70" : "border-paper-line bg-white/35 hover:border-paper-ink/40"}`}><span className={`grid size-9 place-items-center rounded-lg ${item.id === selected ? "bg-paper-ink text-paper" : "border border-paper-line text-keel"}`}>{item.icon}</span><h3 className="mt-5 font-medium">{item.title}</h3><p className="mt-2 text-sm text-paper-mute">{item.summary}</p></button>)}<article key={active.id} className="swap-in col-span-full rounded-[1.7rem] bg-paper-ink p-6 text-paper sm:p-8"><p className="text-xs uppercase tracking-[0.16em] text-paper-mute">Selected fit</p><h3 className="display mt-3 text-4xl">{active.title}</h3><p className="mt-5 max-w-2xl text-lg leading-8 text-paper/80">{active.body}</p><Link to="/contact" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-paper">Talk through the fit <ArrowRight className="size-4" /></Link></article></div></div></section><section className="border-y border-paper-line bg-white/35"><div className="section-shell py-20 sm:py-24"><div className="grid gap-8 lg:grid-cols-3"><article><p className="eyebrow text-keel">Good fit</p><p className="mt-4 text-lg leading-8">One location, one main trigger, and a person who can confirm the important thing.</p></article><article><p className="eyebrow text-keel">Not first</p><p className="mt-4 text-lg leading-8">Enterprise IT departments, custom apps, review gating, and automatic payments.</p></article><article><p className="eyebrow text-keel">Why Maine</p><p className="mt-4 text-lg leading-8">The practice starts close to home, then accepts fit work elsewhere when the systems are legible.</p></article></div></div></section></main></Shell>;
 }

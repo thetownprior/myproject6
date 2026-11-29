@@ -1,371 +1,79 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { ArrowRight, ChevronRight, MapPin, ShieldCheck, Sparkles, Wrench } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Shell, Eyebrow, H1 } from "@/components/shell";
 import { Book, RequestForm } from "@/components/bits";
 import { HOME_NEEDS_WIDE, OPS, PHONE, PHONE_TEL, WALK } from "@/lib/catalog";
 
 export const Route = createFileRoute("/")({ component: Home });
 
+type Mode = "home" | "shop" | "automation";
+const MODES: { id: Mode; label: string; eyebrow: string; title: string; body: string; cta: string; href: string; metric: string; note: string }[] = [
+  { id: "home", label: "Home systems", eyebrow: "Residential · direct rates", title: "When the Wi-Fi quits, the day does not have to.", body: "On-site or remote support for the device, account, network, and backup problems that make a home feel harder than it should.", cta: "See residential rates", href: "/residential", metric: "$65 / hr", note: "Published home pricing" },
+  { id: "shop", label: "Workplaces", eyebrow: "Commercial · scoped work", title: "A competent operator for the jobs between vendors.", body: "Networks, POS floors, Microsoft 365, Wi-Fi, closets, and continuity — with a written range before the work starts.", cta: "Explore commercial", href: "/commercial", metric: "$497", note: "Network audit front door" },
+  { id: "automation", label: "Keel automation", eyebrow: "Keel · watched workflows", title: "The missed call still gets a next step.", body: "Small, carefully scoped systems for phone-led businesses: one useful text, one booking path, and a person still in the loop.", cta: "See Keel services", href: "/services", metric: "$149 / mo", note: "Planning price from" },
+];
+
 const RISE = [
   ["R", "Remediate", "Find what is failing. Fix it. No padded hours."],
   ["I", "Integrate", "Devices, accounts, and networks made to work as one."],
   ["S", "Secure", "Cleanup, access, backups. Quiet protection."],
-  ["E", "Evolve", "Tune-ups, upgrades, prepaid hours. Keep the environment moving."],
-];
-
-const STEPS = [
-  ["01", "Request", "Tell me what is failing, or book a slot. Residential, business, municipal, or findable."],
-  ["02", "Diagnose", "I confirm scope and quote a total range before anything starts. No surprise hours."],
-  ["03", "Resolve", "On-site or remote. Flat rates when the job is known. Hourly only when it is not."],
-  ["04", "Close", "You get a clear summary of what was done. Prepaid hours if you want a standing buffer."],
-];
+  ["E", "Evolve", "Tune-ups, upgrades, and systems that keep moving."],
+] as const;
 
 function Home() {
+  const [mode, setMode] = useState<Mode>("home");
   const [step, setStep] = useState(0);
+  const activeMode = MODES.find((item) => item.id === mode) ?? MODES[0];
   const beat = WALK[step]!;
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setStep((current) => (current + 1) % WALK.length), 4300);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <Shell>
       <main>
-        <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-[1.2fr_0.8fr] md:py-24">
-          <div>
-            <Eyebrow>Residential · Commercial · Municipal</Eyebrow>
-            <H1>
-              We keep systems running.
-              <span className="mt-2 block text-mist">Clear prices. Direct work.</span>
-            </H1>
-            <p className="mt-5 max-w-xl text-lg text-mist">
-              Residential, commercial, and local government. On-site or remote. Same operator. Same pricing discipline.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#book" className="inline-flex min-h-11 items-center rounded-full bg-signal px-4 text-sm font-medium text-ink">
-                Book a service call
-              </a>
-              <Link to="/residential" className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm">
-                Residential rates
-              </Link>
-            </div>
-            <p className="mt-5 text-sm text-mist">
-              <a className="text-fg" href={PHONE_TEL}>{PHONE}</a>
-              {" · "}
-              <a className="text-fg" href={`mailto:${OPS}`}>{OPS}</a>
-            </p>
-            <p className="mt-6 text-xs tracking-[0.18em] text-mist uppercase">MA · ME · NH · RI · CT</p>
-            <p className="mt-2 text-sm text-mist">Remediate · Integrate · Secure · Evolve</p>
+        <section className="section-shell grid gap-10 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-28">
+          <div className="reveal-up">
+            <div className="flex flex-wrap items-center gap-3"><Eyebrow>Residential · Commercial · Municipal</Eyebrow><span className="rounded-full border border-line px-3 py-1 text-[0.65rem] uppercase tracking-[0.13em] text-mist">One operator · clear range</span></div>
+            <H1>Keep the system. Lose the fog.</H1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-mist">Seraphtek is the direct line for practical IT across New England. Keel is the automation practice for the calls and estimates that disappear when the day gets busy.</p>
+            <div className="mt-8 flex flex-wrap gap-3"><a href="#book" className="button-primary">Book a service call <ArrowRight className="size-4" /></a><Link to="/contact" className="button-secondary">Tell us what is stuck</Link></div>
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-mist"><a className="text-fg hover:text-signal" href={PHONE_TEL}>{PHONE}</a><a className="hover:text-signal" href={`mailto:${OPS}`}>{OPS}</a><span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5 text-signal" /> MA · ME · NH · RI · CT</span></div>
           </div>
-          <aside className="rounded-3xl border border-line bg-panel p-6">
-            <p className="text-xs tracking-[0.16em] text-keel uppercase">Keel · on the same desk</p>
-            <p className="display mt-3 text-3xl leading-tight">The call you missed still has a next step.</p>
-            <p className="mt-3 text-sm text-mist">
-              A text after a missed call, and follow-up after an estimate. Setup is a fixed fee. The monthly covers hosting, watching, and a limited number of changes.
-            </p>
-            <ol className="mt-5 space-y-2 text-sm">
-              <li>6:42pm — Call missed</li>
-              <li>6:43pm — One text, with a booking link</li>
-              <li>Next morning — You confirm the time</li>
-            </ol>
-            <p className="mt-3 text-xs text-mist">Example only · not a client. North & Pine is a fictional shop.</p>
-            <Link to="/services" className="mt-4 inline-flex text-sm text-signal">
-              The two systems for sale
-            </Link>
-          </aside>
-        </section>
-
-        <section id="rise" className="scroll-mt-24 border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 py-16">
-            <Eyebrow>Method</Eyebrow>
-            <h2 className="display mt-2 text-4xl">RISE</h2>
-            <p className="mt-2 text-mist">How the work is done. Not a slogan bolted on after the fact.</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {RISE.map(([k, t, d]) => (
-                <article key={k} className="rounded-2xl border border-line bg-panel p-5">
-                  <p className="display text-3xl text-signal">{k}</p>
-                  <h3 className="mt-3 font-medium">{t}</h3>
-                  <p className="mt-2 text-sm text-mist">{d}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 py-16">
-            <h2 className="display text-3xl">Service lines</h2>
-            <p className="mt-2 text-mist">Residential, commercial, and municipal. Three lines. One operator.</p>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              <Line title="Residential" body="Homes and on-site systems. Repair, setup, Wi-Fi, networks, virus removal. I come to you, or I connect remotely." href="/residential" cta="Residential menu" />
-              <Line title="Commercial" body="Small-to-mid sized firms that need a competent operator, not a retainer theater. Setup, networks, workstation issues, and practical security hygiene. Scoped work. Written range first." href="/commercial" cta="Commercial inquiry" />
-              <Line title="Local Government" body="Libraries, schools, municipal courts, town halls, police and fire, other municipal properties. Straight communication. No vendor fog." href="/contact" cta="Municipal inquiry" />
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-line bg-panel">
-          <div className="mx-auto grid max-w-6xl gap-6 px-4 py-16 md:grid-cols-2">
-            <div>
-              <h2 className="display text-3xl">Rates</h2>
-              <p className="mt-2 text-mist">Homes and shops. Separate menus. Residential flats and hourly live on their own page. Commercial keeps quoted ranges — including shop versions of the jobs that also happen at home.</p>
-            </div>
-            <div className="grid gap-4">
-              <article className="rounded-2xl border border-line bg-ink p-5">
-                <p className="text-sm text-mist">Residential</p>
-                <p className="display mt-2 text-4xl">$65 <span className="text-lg text-mist">/ hour on-site</span></p>
-                <p className="mt-2 text-sm text-mist">$69 remote. Published flats for virus, Wi-Fi, setup, backup, cameras, NAS, and the rest of the home menu. Pay the SKU or request a range item.</p>
-                <Link to="/residential" className="mt-3 inline-flex text-sm text-signal">Residential menu</Link>
-              </article>
-              <article className="rounded-2xl border border-line bg-ink p-5">
-                <p className="text-sm text-mist">Commercial</p>
-                <p className="display mt-2 text-4xl">$135 <span className="text-lg text-mist">/ hour reference</span></p>
-                <p className="mt-2 text-sm text-mist">$497 network audit as the front door. Quoted workstation, Wi-Fi, printer, Microsoft 365, NAS, VPN, conference room, and closet jobs — not the residential Stripe table.</p>
-                <Link to="/commercial" className="mt-3 inline-flex text-sm text-signal">Commercial rates</Link>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 py-16">
-            <Eyebrow>Process</Eyebrow>
-            <h2 className="display mt-2 text-3xl">How it works</h2>
-            <ol className="mt-8 grid gap-4 md:grid-cols-4">
-              {STEPS.map(([n, t, d]) => (
-                <li key={n} className="rounded-2xl border border-line p-5">
-                  <p className="text-xs text-signal">{n}</p>
-                  <h3 className="mt-2 font-medium">{t}</h3>
-                  <p className="mt-2 text-sm text-mist">{d}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="bg-paper text-paper-ink">
-          <div className="mx-auto max-w-6xl px-4 py-16">
-            <p className="text-xs font-medium tracking-[0.16em] text-keel uppercase">Keel · Maine and the United States · one founder</p>
-            <h2 className="display mt-3 text-4xl leading-tight sm:text-5xl">The call you missed still has a next step.</h2>
-            <p className="mt-4 max-w-2xl text-paper-mute">
-              Keel builds a small number of business automations for shops and trades: a text after a missed call, and follow-up after an estimate. Setup is a fixed fee. The monthly covers hosting, watching, and a limited number of changes.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/contact" className="inline-flex min-h-11 items-center rounded-full bg-keel px-4 text-sm font-medium text-paper">Request a consultation</Link>
-              <Link to="/pricing" className="inline-flex min-h-11 items-center rounded-full border border-paper-line px-4 text-sm">See planning prices</Link>
-            </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                ["Recover the call", "A missed ring gets a text while the job is still warm."],
-                ["Follow the estimate", "Quiet quotes get a planned follow-up, then stop when someone replies."],
-                ["Leave the retyping", "The first systems connect the phone, the inbox, and the calendar you have."],
-                ["See the week", "You get a count of what ran, what failed, and what needs a person."],
-              ].map(([t, d]) => (
-                <article key={t} className="rounded-2xl border border-paper-line bg-white/60 p-4">
-                  <h3 className="font-medium">{t}</h3>
-                  <p className="mt-2 text-sm text-paper-mute">{d}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-              <div>
-                <p className="text-xs tracking-[0.14em] text-paper-mute uppercase">Offered now</p>
-                <h3 className="display mt-2 text-3xl">Two systems. The rest wait until these are boringly reliable.</h3>
-                <Link to="/services" className="mt-3 inline-flex text-sm underline">All eight, including the ones not sold yet</Link>
-                <article className="mt-6 border-t border-paper-line pt-4">
-                  <h4 className="font-medium">Missed-call text-back</h4>
-                  <p className="mt-1 text-sm text-paper-mute">From $1,200 to install and $149 a month. No talking robot in this version.</p>
-                </article>
-                <article className="mt-4 border-t border-paper-line pt-4">
-                  <h4 className="font-medium">Estimate follow-up</h4>
-                  <p className="mt-1 text-sm text-paper-mute">From $900 to install and $99 a month. It stops when they reply.</p>
-                </article>
+          <div className="reveal-up glass-panel relative overflow-hidden rounded-[1.7rem] p-2">
+            <div className="noise rounded-[1.25rem] bg-panel p-5 sm:p-7">
+              <div className="flex items-center justify-between gap-3"><span className="eyebrow text-[0.62rem]">Live service desk</span><span className="inline-flex items-center gap-2 text-xs text-mist"><span className="status-dot" /> accepting work</span></div>
+              <div className="mt-7 grid gap-2" role="tablist" aria-label="Choose a service mode">
+                {MODES.map((item) => <button key={item.id} type="button" role="tab" aria-selected={item.id === mode} onClick={() => setMode(item.id)} className="group flex min-h-12 items-center justify-between rounded-xl border border-line px-4 text-left transition-colors hover:border-signal/60"><span className={`text-sm font-medium ${item.id === mode ? "text-fg" : "text-mist"}`}>{item.label}</span><ChevronRight className={`size-4 transition-transform duration-200 ${item.id === mode ? "translate-x-1 text-signal" : "text-mist/50"}`} /></button>)}
               </div>
-              <div>
-                <p className="text-xs tracking-[0.14em] text-paper-mute uppercase">Example walkthrough</p>
-                <h3 className="display mt-2 text-3xl">What the first missed-call system actually does.</h3>
-                <p className="mt-2 text-sm text-paper-mute">This is a demonstration with invented names and an invented phone number. It is not a result from a customer.</p>
-                <div className="mt-5 rounded-[2rem] border border-paper-ink/15 bg-paper-ink p-4 text-paper">
-                  <div className="mx-auto max-w-xs rounded-[1.5rem] border border-white/10 bg-black/40 p-4">
-                    <p className="text-xs text-paper-mute">6:42 · Keel demo · Mobile</p>
-                    <p className="mt-3 text-sm">Missed call</p>
-                    <p className="display text-2xl">(415) 555-0148</p>
-                    <p className="mt-1 text-xs text-paper-mute">Voicemail · 0:04 · 6:42pm · office closed</p>
-                    <p className="mt-4 text-sm font-medium">{beat.t}</p>
-                    <p className="mt-1 text-sm text-paper/80">{beat.d}</p>
-                    {"meta" in beat && beat.meta ? <p className="mt-2 text-xs text-paper-mute">{beat.meta}</p> : null}
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {WALK.map((w, i) => (
-                      <button
-                        key={w.t}
-                        type="button"
-                        onClick={() => setStep(i)}
-                        className={`min-h-11 rounded-full px-3 text-sm ${i === step ? "bg-keel text-paper" : "bg-white/10"}`}
-                      >
-                        0{i + 1}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-12">
-              <h3 className="display text-3xl">Entry prices, in writing.</h3>
-              <p className="mt-2 max-w-2xl text-sm text-paper-mute">These are planning prices for a written scope, not a claim about what other agencies charge or what anyone has paid.</p>
-              <div className="mt-4 overflow-x-auto">
-                <table className="w-full min-w-[36rem] text-left text-sm">
-                  <thead className="text-paper-mute">
-                    <tr>
-                      <th className="py-2 font-medium">Entry</th>
-                      <th className="py-2 font-medium">Setup</th>
-                      <th className="py-2 font-medium">Monthly</th>
-                      <th className="py-2 font-medium">Included usage</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr className="border-t border-paper-line">
-                      <td className="py-3">Missed-call text-back</td>
-                      <td>$1,200</td>
-                      <td>$149</td>
-                      <td>300 text segments a month</td>
-                    </tr>
-                    <tr className="border-t border-paper-line">
-                      <td className="py-3">Estimate follow-up</td>
-                      <td>$900</td>
-                      <td>$99</td>
-                      <td>Email only. No texting.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <Link to="/pricing" className="mt-4 inline-flex text-sm underline">Core and premium, and what is not included</Link>
+              <div key={activeMode.id} className="swap-in mt-7 border-t border-line pt-6"><p className="eyebrow text-[0.62rem]">{activeMode.eyebrow}</p><h2 className="display mt-3 text-3xl leading-tight sm:text-4xl">{activeMode.title}</h2><p className="mt-4 text-sm leading-6 text-mist">{activeMode.body}</p><div className="mt-6 flex items-end justify-between gap-4"><div><p className="display text-4xl text-signal">{activeMode.metric}</p><p className="mt-1 text-xs text-mist">{activeMode.note}</p></div><Link to={activeMode.href} className="button-quiet">Open page <ArrowUpRightIcon /></Link></div></div>
             </div>
           </div>
         </section>
 
-        <section id="web" className="scroll-mt-24 border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 py-16">
-            <Eyebrow>Quoted production</Eyebrow>
-            <h2 className="display mt-2 text-3xl">Website · SEO · AEO</h2>
-            <p className="mt-2 max-w-2xl text-mist">A site that states the work, then the work that makes it findable. Kept off the residential Stripe table on purpose. Written range first. No rank-#1 promises.</p>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              <Card title="Website Creation" body="Who you are, what you do, how to reach you. Fast on a phone. Not a $99 template mill." lines={["Operator site · 1–3 pages", "$797–$1,497", "Multi-page site", "$1,497–$2,497"]} cta="Request a site quote" href="/contact" />
-              <Card title="Local SEO" body="Google Business Profile, consistent name/address/phone, service pages, sitemap. Maps move on reviews and GBP — not a pretty homepage." lines={["Local SEO foundation", "$497–$897", "Monthly SEO retainer", "$197–$347 / month"]} cta="Request SEO" href="/contact" />
-              <Card title="AEO" body="Answer Engine Optimization. Schema, FAQ, and entity clarity so Google AI Overviews, ChatGPT, Gemini, and Perplexity can cite the business accurately." lines={["AEO pack", "$347–$597"]} cta="Request AEO" href="/contact" />
-            </div>
-            <article className="mt-4 rounded-2xl border border-line bg-panel p-5">
-              <p className="text-xs tracking-wide text-mist uppercase">Combined · quoted</p>
-              <h3 className="mt-2 text-xl font-medium">Site + Findable · $1,497–$2,497</h3>
-              <p className="mt-2 text-sm text-mist">Operator site, local SEO foundation, and AEO pack scoped as one job. Multi-page builds and monthly retainers quoted on top. Range before work. No unpublished guesswork.</p>
-              <a className="mt-3 inline-flex text-sm text-signal" href={`mailto:${OPS}?subject=Request%20%E2%80%94%20Site%20%2B%20Findable`}>Request this package</a>
-            </article>
-          </div>
+        <section className="border-y border-line bg-panel/35">
+          <div className="section-shell grid grid-cols-2 gap-6 py-6 sm:grid-cols-4"><Stat value="01" label="operator" /><Stat value="05" label="service states" /><Stat value="0" label="surprise hours" /><Stat value="24h" label="written notice" /></div>
         </section>
 
-        <section id="advisory" className="scroll-mt-24 border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 py-16">
-            <Eyebrow>Separate from IT</Eyebrow>
-            <h2 className="display mt-2 text-3xl">AI · Cryptocurrency · Automation</h2>
-            <p className="mt-2 max-w-2xl text-mist">Advisory and production work. Different knowledge. Different pricing. Kept off the residential table on purpose. The live automation practice is Keel — its planning prices are above. This card is Seraphtek’s published advisory range, including work that is not sold yet.</p>
-            <div className="mt-8 grid gap-4 lg:grid-cols-2">
-              <article className="rounded-2xl border border-line p-5">
-                <h3 className="font-medium">AI Services</h3>
-                <ul className="mt-3 space-y-2 text-sm text-mist">
-                  <li className="flex justify-between gap-4"><span>AI Strategy Session</span><span className="text-fg">$397</span></li>
-                  <li className="flex justify-between gap-4"><span>AI Implementation Sprint</span><span className="text-fg">$1,997–$3,497</span></li>
-                  <li className="flex justify-between gap-4"><span>Monthly AI Advisory</span><span className="text-fg">$897 / month</span></li>
-                </ul>
-              </article>
-              <article className="rounded-2xl border border-line p-5">
-                <h3 className="font-medium">Cryptocurrency Consultation</h3>
-                <ul className="mt-3 space-y-2 text-sm text-mist">
-                  <li className="flex justify-between gap-4"><span>Crypto Orientation Session</span><span className="text-fg">$347</span></li>
-                  <li className="flex justify-between gap-4"><span>Security & Setup Review</span><span className="text-fg">$697–$997</span></li>
-                  <li className="flex justify-between gap-4"><span>Ongoing Advisory</span><span className="text-fg">$997–$1,497 / month</span></li>
-                </ul>
-                <p className="mt-3 text-xs text-mist">Educational and operational only. No investment advice.</p>
-              </article>
-              <article className="rounded-2xl border border-line p-5">
-                <h3 className="font-medium">Automation Production</h3>
-                <ul className="mt-3 space-y-2 text-sm text-mist">
-                  <li className="flex justify-between gap-4"><span>Process Audit</span><span className="text-fg">$497</span></li>
-                  <li className="flex justify-between gap-4"><span>Single Automation Build</span><span className="text-fg">$1,497–$2,997</span></li>
-                  <li className="flex justify-between gap-4"><span>Multi-Process System</span><span className="text-fg">$4,497+</span></li>
-                </ul>
-                <p className="mt-3 text-sm">The two systems actually offered today are on <Link to="/services" className="text-signal">Keel</Link>. This wider card stays published.</p>
-              </article>
-              <article className="rounded-2xl border border-line p-5">
-                <h3 className="font-medium">EL — Elevated Levolution</h3>
-                <p className="mt-2 text-sm text-mist">A swarm of AI agents that can think, plan, research, code, and take real actions on a computer — running primarily on the user’s own machine instead of the cloud.</p>
-                <ul className="mt-3 space-y-2 text-sm text-mist">
-                  <li className="flex justify-between gap-4"><span>Core License (one-time)</span><span className="text-fg">$197–$247</span></li>
-                  <li className="flex justify-between gap-4"><span>Continuity Plan</span><span className="text-fg">$19 / month or $179 / year</span></li>
-                </ul>
-                <p className="mt-3 text-xs tracking-wide text-mist uppercase">Next year · TBA</p>
-                <h3 className="mt-6 font-medium">AI-assisted Cybersecurity Services</h3>
-                <p className="mt-2 text-sm text-mist">Coming soon. No claims until the offering is ready. This space is reserved so the map stays honest.</p>
-              </article>
-            </div>
-          </div>
-        </section>
+        <section id="rise" className="section-shell scroll-mt-24 py-20 sm:py-28"><div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end"><div><Eyebrow>The method</Eyebrow><h2 className="display mt-4 text-5xl leading-none">RISE, then repeat.</h2></div><p className="max-w-xl text-lg leading-8 text-mist">The work is intentionally small enough to explain. Diagnose the actual failure, make the system legible, and leave behind a next step instead of a mystery.</p></div><div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{RISE.map(([letter, title, body]) => <article key={letter} className="reveal-up card-lift rounded-[1.15rem] border border-line bg-panel p-5"><span className="display text-5xl text-signal">{letter}</span><h3 className="mt-8 font-medium">{title}</h3><p className="mt-3 text-sm leading-6 text-mist">{body}</p></article>)}</div></section>
 
-        <section className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 py-16">
-            <h2 className="display text-3xl">Service area</h2>
-            <p className="mt-2">Massachusetts. Maine. New Hampshire. Rhode Island. Connecticut.</p>
-            <p className="mt-3 max-w-2xl text-sm text-mist">LLC. One operator accountable for the work. 1099 technicians only when the job requires more hands. Transparent pricing is the point — not a marketing layer.</p>
-            <p className="mt-4 flex flex-wrap gap-2 text-sm">
-              {["MA", "ME", "NH", "RI", "CT"].map((s) => (
-                <span key={s} className="rounded-full border border-line px-3 py-2">{s}</span>
-              ))}
-            </p>
-          </div>
-        </section>
+        <section className="border-y border-line bg-panel/55"><div className="section-shell py-20 sm:py-24"><div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end"><div><Eyebrow>Choose your lane</Eyebrow><h2 className="display mt-4 text-4xl">Different problems. Same discipline.</h2></div><p className="max-w-xl text-sm leading-7 text-mist">Start where the problem lives. The page changes with you, so you can get to the right action without reading an entire brochure.</p></div><div className="mt-8 grid gap-4 md:grid-cols-3"><Lane icon={<Wrench className="size-5" />} title="Residential" text="Home networks, accounts, devices, backups, and the calm after the panic." href="/residential" /><Lane icon={<ShieldCheck className="size-5" />} title="Commercial" text="Scoped field IT for offices, shops, property, and municipal environments." href="/commercial" /><Lane icon={<Sparkles className="size-5" />} title="Keel" text="Watched workflows for missed calls and quiet estimates. Two offers, no theater." href="/services" /></div></div></section>
 
-        <section className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 py-16">
-            <Book />
-          </div>
-        </section>
+        <section className="section-shell py-20 sm:py-28"><div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]"><div><Eyebrow>Rates with edges</Eyebrow><h2 className="display mt-4 text-4xl">Know the shape of the spend.</h2><p className="mt-5 max-w-md text-sm leading-7 text-mist">Published home prices are straightforward. Commercial work begins with a written range. Keel keeps setup and monthly separate so the operating cost stays visible.</p><Link to="/pricing" className="button-secondary mt-7">Compare Keel tiers <ArrowRight className="size-4" /></Link></div><div className="grid gap-3 sm:grid-cols-3"><RateCard label="Residential" price="$65" suffix="/ hour" detail="On-site home rate. $69 remote session." href="/residential" /><RateCard label="Commercial" price="$135" suffix="/ hour" detail="$497 network audit as the front door." href="/commercial" /><RateCard label="Keel" price="$900" suffix="setup from" detail="Estimate follow-up, then $99 / month." href="/pricing" /></div></div></section>
 
-        <section id="contact" className="scroll-mt-24 border-t border-line">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 lg:grid-cols-2">
-            <div>
-              <h2 className="display text-3xl">Request service.</h2>
-              <p className="mt-3 text-mist">Residential, commercial, municipal, or a site that needs to be found. Book a service call on the calendar, call, or write the operator. Same range-before-work rule. Published home packages live on Residential. Keel consultations use the same form — pick the Keel line under Need.</p>
-              <p className="mt-4 text-sm">
-                <a className="text-signal" href={PHONE_TEL}>{PHONE}</a>
-                {" · "}
-                <a href={`mailto:${OPS}`}>{OPS}</a>
-              </p>
-            </div>
-            <RequestForm needs={HOME_NEEDS_WIDE} subject="Service request — Seraphtek" storageKey="seraphtek-requests" />
-          </div>
-        </section>
+        <section className="noise bg-paper text-paper-ink"><div className="section-shell py-20 sm:py-28"><div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start"><div><p className="eyebrow text-keel">Keel · live walkthrough</p><h2 className="display mt-4 text-5xl leading-[0.98]">A better handoff after the missed call.</h2><p className="mt-5 max-w-md leading-7 text-paper-mute">No talking robot in this version. One approved text, a booking link, a person in the loop, and a log when something needs attention.</p><div className="mt-7 flex flex-wrap gap-3"><Link to="/services" className="button-primary bg-keel text-paper hover:bg-[#d26847]">See the two offers <ArrowRight className="size-4" /></Link><Link to="/how-it-works" className="button-secondary border-paper-line text-paper-ink">How it works</Link></div></div><div className="rounded-[1.7rem] bg-paper-ink p-4 text-paper shadow-2xl"><div className="rounded-[1.25rem] border border-white/10 bg-black/25 p-5 sm:p-7"><div className="flex items-center justify-between text-xs text-paper-mute"><span>Keel demo / North & Pine</span><span>6:42 pm</span></div><div key={step} className="swap-in mt-16 min-h-44"><p className="text-xs uppercase tracking-[0.16em] text-paper-mute">Step {String(step + 1).padStart(2, "0")}</p><h3 className="display mt-3 text-3xl">{beat.t}</h3><p className="mt-3 max-w-md text-sm leading-6 text-paper/75">{beat.d}</p>{"meta" in beat && beat.meta ? <p className="mt-4 text-xs text-paper-mute">{beat.meta}</p> : null}</div><div className="mt-8 flex items-center gap-2">{WALK.map((item, index) => <button key={item.t} type="button" aria-label={`Show step ${index + 1}`} aria-pressed={index === step} onClick={() => setStep(index)} className={`h-2 flex-1 rounded-full transition-colors ${index === step ? "bg-keel" : "bg-white/15"}`} />)}</div></div></div></div></div></section>
+
+        <section id="book" className="section-shell scroll-mt-24 py-20 sm:py-28"><Book /></section>
+        <section id="contact" className="border-t border-line bg-panel/40"><div className="section-shell grid gap-10 py-20 lg:grid-cols-[0.75fr_1.25fr] lg:items-start"><div><Eyebrow>Start a conversation</Eyebrow><h2 className="display mt-4 text-4xl">Write the job in plain language.</h2><p className="mt-5 text-sm leading-7 text-mist">Tell the desk what is failing, what is changing, or what keeps getting missed. The next step is a clear scope — not a sales maze.</p><p className="mt-6 text-sm"><a className="text-signal" href={PHONE_TEL}>{PHONE}</a> <span className="text-line">·</span> <a href={`mailto:${OPS}`} className="hover:text-signal">{OPS}</a></p></div><RequestForm needs={HOME_NEEDS_WIDE} subject="Service request — Seraphtek" storageKey="seraphtek-requests" /></div></section>
       </main>
     </Shell>
   );
 }
 
-function Line({ title, body, href, cta }: { title: string; body: string; href: string; cta: string }) {
-  return (
-    <article className="flex flex-col rounded-2xl border border-line p-5">
-      <h3 className="text-xl font-medium">{title}</h3>
-      <p className="mt-2 flex-1 text-sm text-mist">{body}</p>
-      <a href={href} className="mt-4 text-sm text-signal">{cta}</a>
-    </article>
-  );
-}
-
-function Card({ title, body, lines, cta, href }: { title: string; body: string; lines: string[]; cta: string; href: string }) {
-  return (
-    <article className="rounded-2xl border border-line p-5">
-      <h3 className="font-medium">{title}</h3>
-      <p className="mt-2 text-sm text-mist">{body}</p>
-      <dl className="mt-4 space-y-1 text-sm">
-        {lines.map((line, i) => (
-          <div key={line} className={i % 2 ? "text-fg" : "text-mist"}>{line}</div>
-        ))}
-      </dl>
-      <a href={href} className="mt-4 inline-flex text-sm text-signal">{cta}</a>
-    </article>
-  );
-}
+function ArrowUpRightIcon() { return <ArrowRight className="size-3.5" />; }
+function Stat({ value, label }: { value: string; label: string }) { return <div><p className="display text-2xl text-signal tabular-nums">{value}</p><p className="mt-1 text-[0.68rem] uppercase tracking-[0.13em] text-mist">{label}</p></div>; }
+function Lane({ icon, title, text, href }: { icon: React.ReactNode; title: string; text: string; href: string }) { return <Link to={href} className="card-lift group rounded-[1.15rem] border border-line bg-ink p-5"><span className="grid size-10 place-items-center rounded-xl border border-line text-signal transition-colors group-hover:border-signal">{icon}</span><h3 className="mt-8 text-lg font-medium">{title}</h3><p className="mt-3 min-h-20 text-sm leading-6 text-mist">{text}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-signal">Open lane <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span></Link>; }
+function RateCard({ label, price, suffix, detail, href }: { label: string; price: string; suffix: string; detail: string; href: string }) { return <Link to={href} className="card-lift rounded-[1.15rem] border border-line bg-panel p-5"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-mist">{label}</p><p className="display mt-6 text-4xl text-fg">{price}<span className="font-sans text-sm text-mist"> {suffix}</span></p><p className="mt-3 text-sm leading-6 text-mist">{detail}</p><span className="mt-5 inline-flex items-center gap-1 text-sm text-signal">View detail <ArrowRight className="size-3.5" /></span></Link>; }

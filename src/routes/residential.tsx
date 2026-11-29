@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Shell, Eyebrow, H1 } from "@/components/shell";
+import { ArrowRight, Home, Laptop, Wifi } from "lucide-react";
+import { Shell, PageHeader } from "@/components/shell";
 import { Book, Pay, RequestForm, SkuList } from "@/components/bits";
 import { HOME_FLATS, HOME_HOURLY, HOME_NEEDS, OPS, PHONE, PHONE_TEL, PREPAID } from "@/lib/catalog";
 
@@ -8,95 +9,29 @@ export const Route = createFileRoute("/residential")({ component: Page });
 function Page() {
   return (
     <Shell>
-      <main className="mx-auto max-w-6xl px-4 py-14">
-        <Eyebrow>Residential · New England</Eyebrow>
-        <H1>Home IT. Published prices.</H1>
-        <p className="mt-4 max-w-2xl text-lg text-mist">$65 on-site. Flats when the job is known.</p>
-        <p className="mt-3 max-w-2xl text-mist">
-          Repair, setup, Wi-Fi, virus, backup, cameras. I come to the house, or I connect remotely. Same operator. Commercial and municipal stay on the commercial page at $135/hour, quoted first.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a href="#menu" className="inline-flex min-h-11 items-center rounded-full bg-signal px-4 text-sm font-medium text-ink">Flat-rate menu</a>
-          <a href="#book" className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm">Book a time</a>
+      <main>
+        <PageHeader eyebrow="Residential · New England" title={<>Home IT, without the runaround.</>} lede="$65 on-site. $69 remote. Published flats when the job is known. One operator, five states, and a clear handoff when the work is done." />
+        <div className="section-shell -mt-8 pb-20 sm:pb-28">
+          <div className="grid gap-4 md:grid-cols-3">
+            <RateCard icon={<Home className="size-5" />} title={HOME_HOURLY.onsite.name} price={HOME_HOURLY.onsite.price} suffix={HOME_HOURLY.onsite.unit} detail="Homes only · 1-hour minimum · travel inside the confirmed zone." href={HOME_HOURLY.onsite.href} cta="Pay on-site hour" />
+            <RateCard icon={<Laptop className="size-5" />} title={HOME_HOURLY.remote.name} price={HOME_HOURLY.remote.price} suffix={HOME_HOURLY.remote.unit} detail="Up to 45 minutes · software, virus checks, email, Wi-Fi, printers." href={HOME_HOURLY.remote.href} cta="Pay remote session" />
+            <div className="card-lift rounded-[1.15rem] border border-signal/40 bg-panel p-5"><span className="grid size-10 place-items-center rounded-xl border border-signal/40 text-signal"><Wifi className="size-5" /></span><p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-signal">How it works</p><p className="mt-2 text-lg font-medium">Pay the known job. Book the slot.</p><p className="mt-2 text-sm leading-6 text-mist">Anything outside the published menu gets a written range before work begins.</p><a href="#book" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-signal">Book a time <ArrowRight className="size-4" /></a></div>
+          </div>
         </div>
-        <p className="mt-4 text-sm text-mist">
-          <a className="text-fg" href={PHONE_TEL}>{PHONE}</a> · <a href={`mailto:${OPS}?subject=Residential%20inquiry`}>{OPS}</a>
-        </p>
-        <p className="mt-4 text-xs tracking-[0.16em] text-mist uppercase">MA · ME · NH · RI · CT · Homes only</p>
 
-        <section className="mt-14">
-          <h2 className="display text-3xl">Hourly & remote</h2>
-          <p className="mt-2 max-w-2xl text-sm text-mist">
-            Pay the rate. Then book the slot. Checkout asks for state and phone. Scheduling is confirmed after payment at {OPS}. Range jobs that are not on the menu still get a written total first. Payment is acceptance of the <Link to="/legal/terms" className="underline">Terms of Service</Link> and <Link to="/legal/service" className="underline">Service Agreement</Link>.
-          </p>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {[HOME_HOURLY.onsite, HOME_HOURLY.remote].map((card) => (
-              <article key={card.name} className="rounded-2xl border border-line bg-panel p-5">
-                <h3 className="font-medium">{card.name}</h3>
-                <p className="display mt-2 text-4xl">{card.price} <span className="text-base text-mist">{card.unit}</span></p>
-                <ul className="mt-3 space-y-1 text-sm text-mist">
-                  {card.lines.map((l) => <li key={l}>{l}</li>)}
-                </ul>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <Pay href={card.href}>{card.name.startsWith("Remote") ? "Pay remote session" : "Pay on-site hour"}</Pay>
-                  <a href="#book" className="inline-flex min-h-11 items-center text-sm text-signal">Then book a time</a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <section id="menu" className="section-shell scroll-mt-24 pb-20 sm:pb-28"><div className="grid gap-10 lg:grid-cols-[0.65fr_1.35fr] lg:items-start"><div className="lg:sticky lg:top-28"><p className="eyebrow">Published menu</p><h2 className="display mt-4 text-4xl">Find the fix, not the fine print.</h2><p className="mt-5 text-sm leading-7 text-mist">Use the category tabs or search by the thing that is stuck. Each published row links to the matching Stripe checkout.</p><p className="mt-5 text-xs leading-5 text-mist">Payment is acceptance of the <Link to="/legal/terms" className="text-fg underline">Terms of Service</Link> and <Link to="/legal/service" className="text-fg underline">Service Agreement</Link>.</p></div><SkuList rows={HOME_FLATS} /></div></section>
 
-        <section id="menu" className="mt-16 scroll-mt-24">
-          <h2 className="display text-3xl">Flat-rate menu</h2>
-          <p className="mt-2 max-w-2xl text-sm text-mist">Known home jobs. One price. Every row pays on Stripe. The checkout is the published service fee plus $65/hour where the link is stacked that way. Change the hour quantity at checkout (1–8). If the job grows past that, I stop and requote.</p>
-          <div className="mt-8">
-            <SkuList rows={HOME_FLATS} />
-          </div>
-        </section>
+        <section className="border-y border-line bg-panel/45"><div className="section-shell grid gap-10 py-20 lg:grid-cols-[0.7fr_1.3fr] lg:items-start"><div><p className="eyebrow">Standing buffer</p><h2 className="display mt-4 text-4xl">Keep a few hours ready.</h2><p className="mt-4 text-sm leading-7 text-mist">Prepaid residential hours are a buffer, not a commercial retainer. Unused hours expire 12 months after purchase.</p></div><div className="grid gap-4 sm:grid-cols-2">{PREPAID.map((item) => <article key={item.hours} className="rounded-[1.15rem] border border-line bg-ink p-5"><p className="text-xs uppercase tracking-[0.14em] text-mist">{item.hours} · prepaid</p><p className="display mt-3 text-4xl text-fg">{item.price}</p><p className="mt-3 text-sm leading-6 text-mist">{item.note}</p><div className="mt-5"><Pay href={item.href}>Pay {item.hours.split(" ")[0]}-hour block</Pay></div></article>)}</div></div></section>
 
-        <section className="mt-16">
-          <h2 className="display text-3xl">Standing buffer</h2>
-          <p className="mt-2 max-w-2xl text-sm text-mist">Used against residential field and remote work as it happens. Not a commercial retainer unless a writing for that job says so. Unused hours expire 12 months after purchase.</p>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {PREPAID.map((b) => (
-              <article key={b.hours} className="rounded-2xl border border-line p-5">
-                <p className="text-sm text-mist">{b.name}</p>
-                <p className="display mt-1 text-3xl">{b.price} <span className="text-base text-mist">{b.hours}</span></p>
-                <p className="mt-2 text-sm text-mist">{b.note}</p>
-                <div className="mt-4"><Pay href={b.href}>Pay {b.hours.split(" ")[0]}-hour block</Pay></div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <section className="section-shell py-20 sm:py-28"><div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]"><div><p className="eyebrow">A predictable close</p><h2 className="display mt-4 text-4xl">Every home job has four beats.</h2></div><ol className="grid gap-3 sm:grid-cols-2">{[["01", "Pick the job", "Pay a published SKU or request a range item."], ["02", "Book the slot", "On-site or remote. Payment holds the SKU; the calendar holds the time."], ["03", "Work", "If it is outside the published job, the work stops and gets requoted."], ["04", "Close", "You get a short summary and a clear next step."]].map(([number, title, text]) => <li key={number} className="rounded-[1.15rem] border border-line p-5"><p className="text-xs font-semibold text-signal">{number}</p><h3 className="mt-4 font-medium">{title}</h3><p className="mt-2 text-sm leading-6 text-mist">{text}</p></li>)}</ol></div></section>
 
-        <section className="mt-16">
-          <h2 className="display text-3xl">How a home job runs.</h2>
-          <ol className="mt-6 grid gap-3 md:grid-cols-4">
-            {[
-              ["01", "Pick the job", "Pay a published SKU, or request a range item. Homes only on this page."],
-              ["02", "Book the slot", "On-site or remote. Payment holds the SKU; the calendar holds the time."],
-              ["03", "Work", "If it is outside the published job, I stop and requote. No surprise hours."],
-              ["04", "Close", "You get a short summary. Prepaid hours if you want a standing buffer."],
-            ].map(([n, t, d]) => (
-              <li key={n} className="rounded-2xl border border-line p-4">
-                <p className="text-xs text-signal">{n}</p>
-                <h3 className="mt-1 font-medium">{t}</h3>
-                <p className="mt-2 text-sm text-mist">{d}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <div className="mt-16"><Book /></div>
-
-        <section id="contact" className="mt-16 scroll-mt-24">
-          <h2 className="display text-3xl">Write the job.</h2>
-          <p className="mt-2 max-w-2xl text-sm text-mist">Pay a published SKU above. Use this form only if the job is not on the menu. Shop and office work lives on <Link to="/commercial" className="text-signal">Commercial</Link>. Homes in MA, ME, NH, RI, and CT.</p>
-          <div className="mt-6 max-w-2xl">
-            <RequestForm needs={HOME_NEEDS} subject="Residential inquiry" storageKey="seraphtek-residential" mail={OPS} />
-          </div>
-        </section>
+        <section className="section-shell pb-20 sm:pb-28"><Book /></section>
+        <section id="contact" className="border-t border-line bg-panel/35"><div className="section-shell grid gap-10 py-20 lg:grid-cols-[0.7fr_1.3fr] lg:items-start"><div><p className="eyebrow">Not on the menu?</p><h2 className="display mt-4 text-4xl">Write the job.</h2><p className="mt-5 text-sm leading-7 text-mist">Use this form for a home job that needs a custom range. Call <a href={PHONE_TEL} className="text-signal">{PHONE}</a> or email <a href={`mailto:${OPS}`} className="text-signal">{OPS}</a> if the situation is urgent.</p></div><RequestForm needs={HOME_NEEDS} subject="Residential inquiry" storageKey="seraphtek-residential" mail={OPS} /></div></section>
       </main>
     </Shell>
   );
+}
+
+function RateCard({ icon, title, price, suffix, detail, href, cta }: { icon: React.ReactNode; title: string; price: string; suffix: string; detail: string; href: string; cta: string }) {
+  return <article className="card-lift rounded-[1.15rem] border border-line bg-panel p-5"><span className="grid size-10 place-items-center rounded-xl border border-line text-signal">{icon}</span><p className="mt-6 text-sm font-medium">{title}</p><p className="display mt-2 text-4xl">{price} <span className="font-sans text-sm text-mist">{suffix}</span></p><p className="mt-3 min-h-12 text-sm leading-6 text-mist">{detail}</p><a href={href} target="_blank" rel="noreferrer" className="button-primary mt-5">{cta} <ArrowRight className="size-4" /></a></article>;
 }

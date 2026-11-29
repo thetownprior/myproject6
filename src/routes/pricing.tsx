@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Check, Info } from "lucide-react";
+import { useState } from "react";
 import { Shell } from "@/components/shell";
 import { Pay } from "@/components/bits";
 import { KEEL_TIERS, QUOTED } from "@/lib/catalog";
@@ -6,62 +8,17 @@ import { KEEL_TIERS, QUOTED } from "@/lib/catalog";
 export const Route = createFileRoute("/pricing")({ component: Page });
 
 function Page() {
+  const [tierIndex, setTierIndex] = useState(1);
+  const tier = KEEL_TIERS[tierIndex]!;
   return (
     <Shell>
       <main className="bg-paper text-paper-ink">
-        <div className="mx-auto max-w-6xl px-4 py-14">
-          <p className="text-xs tracking-[0.16em] text-keel uppercase">Keel · Pricing</p>
-          <h1 className="display mt-3 text-4xl sm:text-5xl">A setup fee, then a capped monthly.</h1>
-          <p className="mt-4 max-w-2xl text-paper-mute">These figures are planning prices for Keel’s first offers. They are not published market averages, and they are not a quote until the scope is written down. The original wider ranges are still the starting hypothesis; these numbers sit inside or just above them so the monthly hours and the texting cap can be real.</p>
-          <div className="mt-10 space-y-12">
-            {KEEL_TIERS.map((tier) => (
-              <section key={tier.id}>
-                <h2 className="display text-3xl">{tier.label}</h2>
-                <p className="mt-2 max-w-2xl">{tier.lede}</p>
-                <p className="mt-1 text-sm text-paper-mute">{tier.time}</p>
-                <p className="mt-1 text-sm text-paper-mute">{tier.changes}</p>
-                <div className="mt-5 grid gap-4 md:grid-cols-2">
-                  {tier.rows.map((row) => (
-                    <article key={row.name} className="rounded-2xl border border-paper-line bg-white/70 p-5">
-                      <h3 className="font-medium">{row.name}</h3>
-                      <p className="display mt-2 text-3xl">{row.setup} <span className="text-base">setup</span></p>
-                      <p className="text-sm">then {row.monthly} a month</p>
-                      <p className="mt-2 text-sm">Included: {row.included}.</p>
-                      <ul className="mt-3 space-y-1 text-sm text-paper-mute">
-                        {row.points.map((p) => <li key={p}>{p}</li>)}
-                      </ul>
-                      <div className="mt-4">
-                        <Pay href={QUOTED}>Pay deposit on Stripe</Pay>
-                      </div>
-                      <p className="mt-2 text-xs text-paper-mute">Enter the agreed amount at Stripe. Half of setup is the working assumption before work starts. Not a bill until the scope is written.</p>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
-          <section className="mt-14 max-w-3xl text-sm">
-            <h2 className="display text-3xl">What the fees cover</h2>
-            <h3 className="mt-4 font-medium">Setup</h3>
-            <p className="mt-1 text-paper-mute">The workflow, the wording, the connections to tools you already pay for, a test with sample data, error alerts, two weeks of fixes, and a one-page runbook. Half is due before work starts. Half is due when it is live. That payment split is the working assumption, not a contract until you sign one.</p>
-            <h3 className="mt-4 font-medium">Monthly</h3>
-            <p className="mt-1 text-paper-mute">Hosting on an instance clients do not log into, monitoring, the included change hours, and the included text or email volume. It is not a blank check for new automations. A new system is a new setup.</p>
-            <h3 className="mt-4 font-medium">Not included</h3>
-            <ul className="mt-1 list-disc space-y-1 pl-5 text-paper-mute">
-              <li>AI phone agents that talk to the caller. That is a later project with its own consent, recording, and cost rules.</li>
-              <li>Asking only happy customers for reviews, or offering anything in exchange for a review.</li>
-              <li>Sending email or texts without a person, beyond the exact messages you approved in advance.</li>
-              <li>Approving, scheduling, or sending payments.</li>
-              <li>Unlimited edits. Work past the monthly hours is quoted, not absorbed.</li>
-              <li>Extra locations, extra inboxes, and new systems that were not in the written scope.</li>
-              <li>Text segments above the cap. Those are billed at the carrier’s cost, shown on the invoice.</li>
-            </ul>
-            <p className="mt-4 text-paper-mute">How a customer can tell it worked: missed calls that received a text, replies, bookings a person confirmed, and estimates that got a reply. Those counts are reported. They are not a promise of revenue.</p>
-            <Link to="/contact" className="mt-4 inline-flex underline">Ask for a written scope</Link>
-          </section>
-          <p className="mt-10 text-sm">Seraphtek residential and commercial prices stay on their own pages and pay their own Stripe SKUs. <Link to="/pay" className="underline">All pay links</Link>.</p>
-        </div>
+        <section className="border-b border-paper-line"><div className="section-shell py-20 sm:py-28"><p className="eyebrow text-keel">Keel · planning prices</p><h1 className="display mt-5 max-w-4xl text-5xl leading-[0.96] sm:text-6xl">A setup fee, then a capped monthly.</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-paper-mute">These are planning prices for Keel’s first offers. They are not market averages and not a quote until the scope is written down.</p><div className="mt-8 flex flex-wrap gap-3"><Link to="/contact" className="button-primary bg-keel text-paper hover:bg-[#d26847]">Ask for a written scope <ArrowRight className="size-4" /></Link><Link to="/services" className="button-secondary border-paper-line text-paper-ink">See the offers</Link></div></div></section>
+        <section className="section-shell py-20 sm:py-28"><div className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr] lg:items-start"><div><p className="eyebrow text-keel">Choose a tier</p><h2 className="display mt-4 text-4xl">Make the scope fit the stage.</h2><p className="mt-5 text-sm leading-7 text-paper-mute">The same two systems, with more locations, tighter rules, and more included change time as the practice proves itself.</p><div className="tab-row mt-7" role="tablist" aria-label="Keel pricing tiers">{KEEL_TIERS.map((item, index) => <button key={item.id} type="button" role="tab" aria-selected={tierIndex === index} className="tab-button border-paper-line" onClick={() => setTierIndex(index)}>{item.label}</button>)}</div><div className="mt-8 flex items-start gap-3 rounded-xl border border-paper-line bg-white/45 p-4 text-sm text-paper-mute"><Info className="mt-0.5 size-4 shrink-0 text-keel" /><span>All plans are planning figures. A written scope controls the actual work, usage, and handoff.</span></div></div><div key={tier.id} className="swap-in"><div className="rounded-[1.7rem] bg-paper-ink p-6 text-paper sm:p-8"><div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs uppercase tracking-[0.15em] text-paper-mute">Selected tier</p><h3 className="display mt-3 text-4xl">{tier.label}</h3></div><span className="rounded-full bg-keel px-3 py-2 text-xs font-semibold text-paper">{tier.rows.length} systems</span></div><p className="mt-6 max-w-2xl text-lg leading-8 text-paper/80">{tier.lede}</p><div className="mt-6 grid gap-3 sm:grid-cols-2"><div className="rounded-xl border border-white/10 bg-white/5 p-4"><p className="text-xs uppercase tracking-[0.14em] text-paper-mute">Typical timeline</p><p className="mt-2 text-sm">{tier.time}</p></div><div className="rounded-xl border border-white/10 bg-white/5 p-4"><p className="text-xs uppercase tracking-[0.14em] text-paper-mute">Change window</p><p className="mt-2 text-sm">{tier.changes}</p></div></div></div><div className="mt-4 grid gap-3 sm:grid-cols-2">{tier.rows.map((row) => <article key={row.name} className="rounded-[1.15rem] border border-paper-line bg-white/60 p-5"><h4 className="font-medium">{row.name}</h4><p className="display mt-5 text-4xl">{row.setup}</p><p className="text-sm text-paper-mute">setup · then {row.monthly} / month</p><p className="mt-4 border-t border-paper-line pt-4 text-sm">Included: {row.included}.</p><ul className="mt-4 grid gap-2 text-sm text-paper-mute">{row.points.slice(0, 4).map((point) => <li key={point} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-keel" />{point}</li>)}</ul><div className="mt-6"><Pay href={QUOTED}>Pay agreed deposit</Pay></div></article>)}</div></div></div></section>
+        <section className="border-y border-paper-line bg-white/35"><div className="section-shell grid gap-10 py-20 lg:grid-cols-3"><ScopeCard title="Setup covers" items={["Workflow and wording", "Connections to tools you already use", "Sample-data test and error alerts", "Two weeks of tuning", "One-page runbook"]} /><ScopeCard title="Monthly covers" items={["Hosting on a managed instance", "Monitoring and failure alerts", "Included change hours", "Included text or email volume", "A readable operating log"]} /><ScopeCard title="Not included" items={["AI phone agents", "Review gating or incentives", "Automatic payments", "Unlimited edits", "Extra locations outside scope"]} /></div></section>
+        <section className="section-shell py-20 sm:py-28"><div className="max-w-3xl"><p className="eyebrow text-keel">A useful measurement</p><h2 className="display mt-4 text-4xl">Count what ran. Do not promise revenue.</h2><p className="mt-5 text-sm leading-7 text-paper-mute">A customer can tell if the system worked by seeing missed calls that received a text, replies, bookings a person confirmed, and estimates that got a response. Those are operating signals, not a promise of revenue.</p><Link to="/contact" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold underline">Request a written scope <ArrowRight className="size-4" /></Link></div></section>
       </main>
     </Shell>
   );
 }
+function ScopeCard({ title, items }: { title: string; items: string[] }) { return <article className="rounded-[1.15rem] border border-paper-line bg-white/45 p-5"><h3 className="font-medium">{title}</h3><ul className="mt-5 grid gap-3 text-sm text-paper-mute">{items.map((item) => <li key={item} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-keel" />{item}</li>)}</ul></article>; }

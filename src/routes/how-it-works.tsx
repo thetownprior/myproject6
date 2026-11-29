@@ -1,44 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, Check, CircleAlert, FileText, TestTube2, Wrench } from "lucide-react";
+import { useState } from "react";
 import { Shell } from "@/components/shell";
 
 export const Route = createFileRoute("/how-it-works")({ component: Page });
-
-function Page() {
-  return (
-    <Shell>
-      <main className="bg-paper text-paper-ink">
-        <div className="mx-auto max-w-3xl px-4 py-14">
-          <p className="text-xs tracking-[0.16em] text-keel uppercase">Keel · How it works</p>
-          <h1 className="display mt-3 text-4xl">One workflow, then proof it runs.</h1>
-          <p className="mt-4 text-paper-mute">The engine is n8n. Clients receive the messages, the calendar updates, and the log. They do not get a login to rebuild the workflow. That is both a delivery choice and a license boundary: consulting is allowed; handing people the builder is a different product.</p>
-          <ol className="mt-8 space-y-5">
-            {[
-              ["1", "A short call", "What gets missed, which tools you already pay for, and whether texting is even allowed in your setup."],
-              ["2", "A written scope", "Trigger, messages, who confirms a booking, what stops a sequence, the fee, and the usage cap."],
-              ["3", "Build and test", "Sample data first. Then one real day with you watching. Alerts if a run fails."],
-              ["4", "Handover", "A one-page runbook. You keep the ability to leave. The monthly is optional after the two-week tuning window."],
-            ].map(([n, t, d]) => (
-              <li key={n} className="grid grid-cols-[2rem_1fr] gap-3">
-                <span className="display text-2xl text-keel">{n}</span>
-                <div>
-                  <h2 className="font-medium">{t}</h2>
-                  <p className="mt-1 text-sm text-paper-mute">{d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <h2 className="display mt-10 text-2xl">What the missed-call example is doing</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-paper-mute">
-            <li>Your phone system, or a forwarding rule, marks a call as missed.</li>
-            <li>n8n checks that this number was not texted in the last few hours.</li>
-            <li>One approved text goes out, with STOP.</li>
-            <li>A reply can collect a preferred time. A person confirms it.</li>
-            <li>Failures notify you. They do not fail silently.</li>
-          </ul>
-          <p className="mt-3 text-sm">This is the shape of the product. It is not a recording of a client. Field IT — the router, the POS VLAN, the closet — is still Seraphtek, with a written range before anyone rolls.</p>
-          <Link to="/contact" className="mt-6 inline-flex underline">Book the short call</Link>
-        </div>
-      </main>
-    </Shell>
-  );
-}
+const STEPS = [
+  { n: "01", icon: <FileText className="size-5" />, title: "A short call", text: "What gets missed, which tools you already pay for, and whether texting is even allowed in your setup.", chip: "fit" },
+  { n: "02", icon: <Wrench className="size-5" />, title: "A written scope", text: "Trigger, messages, who confirms a booking, what stops a sequence, the fee, and the usage cap.", chip: "scope" },
+  { n: "03", icon: <TestTube2 className="size-5" />, title: "Build and test", text: "Sample data first. Then one real day with you watching. Alerts if a run fails.", chip: "test" },
+  { n: "04", icon: <Check className="size-5" />, title: "Handover", text: "A one-page runbook. You keep the ability to leave. The monthly is optional after tuning.", chip: "handoff" },
+];
+function Page() { const [step, setStep] = useState(0); const active = STEPS[step]!; return <Shell><main className="bg-paper text-paper-ink"><section className="border-b border-paper-line"><div className="section-shell py-20 sm:py-28"><p className="eyebrow text-keel">Keel · how it works</p><h1 className="display mt-5 max-w-4xl text-5xl leading-[0.96] sm:text-6xl">One workflow, then proof it runs.</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-paper-mute">The engine can be complex. The handoff should not be. Move through the process one decision at a time.</p></div></section><section className="section-shell py-20 sm:py-28"><div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start"><div><p className="eyebrow text-keel">The sequence</p><div className="mt-7 grid gap-2">{STEPS.map((item, index) => <button key={item.n} type="button" onClick={() => setStep(index)} className={`flex min-h-16 items-center gap-4 rounded-xl border px-4 text-left transition-colors ${index === step ? "border-keel bg-white/70" : "border-paper-line bg-white/35 hover:border-paper-ink/40"}`}><span className="text-xs font-semibold text-keel">{item.n}</span><span className="flex-1 text-sm font-medium">{item.title}</span><ArrowRight className={`size-4 transition-transform ${index === step ? "translate-x-1 text-keel" : "text-paper-mute"}`} /></button>)}</div></div><div key={active.n} className="swap-in rounded-[1.7rem] bg-paper-ink p-6 text-paper sm:p-8"><div className="flex items-center justify-between"><span className="grid size-12 place-items-center rounded-xl bg-keel text-paper">{active.icon}</span><span className="text-xs uppercase tracking-[0.16em] text-paper-mute">{active.chip}</span></div><p className="mt-16 text-xs uppercase tracking-[0.16em] text-paper-mute">Step {active.n}</p><h2 className="display mt-3 text-5xl">{active.title}</h2><p className="mt-5 max-w-xl text-lg leading-8 text-paper/80">{active.text}</p><div className="mt-10 flex items-center justify-between gap-3 border-t border-white/10 pt-5"><button type="button" onClick={() => setStep((step + STEPS.length - 1) % STEPS.length)} className="button-quiet text-paper-mute"><ArrowLeft className="size-4" /> Previous</button><button type="button" onClick={() => setStep((step + 1) % STEPS.length)} className="button-primary bg-keel text-paper hover:bg-[#d26847]">Next step <ArrowRight className="size-4" /></button></div></div></div></section><section className="border-y border-paper-line bg-white/35"><div className="section-shell py-20 sm:py-24"><div className="grid gap-8 md:grid-cols-2"><article><p className="eyebrow text-keel">What it does</p><ul className="mt-5 grid gap-3 text-sm leading-6 text-paper-mute"><li className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-keel" />One approved text after a missed call, with STOP.</li><li className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-keel" />A reply can collect a preferred time.</li><li className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-keel" />A person confirms the appointment.</li></ul></article><article><p className="eyebrow text-keel">What it does not do</p><ul className="mt-5 grid gap-3 text-sm leading-6 text-paper-mute"><li className="flex gap-3"><CircleAlert className="mt-1 size-4 shrink-0 text-keel" />It does not invent a booking.</li><li className="flex gap-3"><CircleAlert className="mt-1 size-4 shrink-0 text-keel" />It does not silently send a marketing blast.</li><li className="flex gap-3"><CircleAlert className="mt-1 size-4 shrink-0 text-keel" />It does not replace field IT, routers, or the shop network.</li></ul></article></div><Link to="/contact" className="mt-10 inline-flex items-center gap-2 text-sm font-semibold underline">Book the short call <ArrowRight className="size-4" /></Link></div></section></main></Shell>; }

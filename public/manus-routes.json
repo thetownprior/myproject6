@@ -1,0 +1,19 @@
+{
+  "routes": [
+    { "path": "/", "title": "Seraphtek · Keel" },
+    { "path": "/about", "title": "About · Seraphtek" },
+    { "path": "/commercial", "title": "Commercial IT · Seraphtek" },
+    { "path": "/contact", "title": "Request service · Seraphtek" },
+    { "path": "/faq", "title": "FAQ · Seraphtek" },
+    { "path": "/how-it-works", "title": "How it works · Keel" },
+    { "path": "/industries", "title": "Industries · Keel" },
+    { "path": "/pay", "title": "Pay · Seraphtek" },
+    { "path": "/pricing", "title": "Pricing · Keel" },
+    { "path": "/residential", "title": "Residential IT · Seraphtek" },
+    { "path": "/services", "title": "Services · Keel" },
+    { "path": "/legal/", "title": "Legal · Seraphtek" },
+    { "path": "/legal/privacy", "title": "Privacy · Seraphtek" },
+    { "path": "/legal/service", "title": "Service Agreement · Seraphtek" },
+    { "path": "/legal/terms", "title": "Terms · Seraphtek" }
+  ]
+}
