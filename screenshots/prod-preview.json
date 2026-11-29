@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Seraphtek · Keel",
+      "hasCanvas": false,
+      "bodyTextLen": 9311,
+      "bodyTextHash": "2509584a5d00df499f46518272fa401a2f06306d3bdb45645e51528351fecad2",
+      "bodyTextPrefix": "Skip to content Seraphtek Keel RISE Residential Commercial Keel ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/prod-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Seraphtek · Keel",
+      "hasCanvas": false,
+      "bodyTextLen": 9226,
+      "bodyTextHash": "d75d28c315bbae2f81014d6c16590ae4679f984567e100b1b54aedd4c85c1ffd",
+      "bodyTextPrefix": "Skip to content Seraphtek Keel RESIDENTIAL · COMMERCIAL · MUNICI",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/prod-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/prod-preview.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}
