@@ -26,8 +26,8 @@ function Page() {
           ))}
         </div>
         <article className="mt-4 rounded-2xl border border-signal/40 bg-panel p-5">
-          <h2 className="font-medium">Quoted amount or Keel deposit</h2>
-          <p className="mt-2 text-sm text-mist">After a range is agreed, enter that total or deposit. Minimum $25. Keel setup is half before work and half when live — a working assumption, not a contract until you sign one. Do not use this for unpublished guesswork, and do not pay a Keel tier before the scope is written.</p>
+          <h2 className="font-medium">Quoted amount or Automation deposit</h2>
+          <p className="mt-2 text-sm text-mist">After a range is agreed, enter that total or deposit. Minimum $25. Automation setup is half before work and half when live — a working assumption, not a contract until you sign one. Do not use this for unpublished guesswork, and do not pay a Automation tier before the scope is written.</p>
           <div className="mt-4"><Pay href={QUOTED}>Open quoted checkout</Pay></div>
           <ul className="mt-4 grid gap-2 text-sm text-mist sm:grid-cols-2">
             {KEEL_TIERS.flatMap((t) => t.rows.map((r) => (

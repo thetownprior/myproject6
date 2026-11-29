@@ -6,8 +6,8 @@ export const Route = createFileRoute("/legal/privacy")({
     <LegalDoc
       kicker="Legal"
       title="Privacy Policy"
-      lede="What Seraphtek collects, why, who processes it, and how to ask us to correct or delete it. We do not sell customer lists. The Keel consultation form is called out at the end because it never leaves this browser until you open mail."
-      effective="September 19, 2026 · Keel disclosure updated October 17, 2026"
+      lede="What Seraphtek collects, why, who processes it, and how to ask us to correct or delete it. We do not sell customer lists. The Automation consultation form is called out at the end because it never leaves this browser until you open mail."
+      effective="September 19, 2026 · Automation disclosure updated October 17, 2026"
       sections={[
         { n: "01", title: "What we collect", body: [
           "Name, email, phone, state, and the notes you type in the request form.",
@@ -25,14 +25,14 @@ export const Route = createFileRoute("/legal/privacy")({
           "To keep a record if there is a dispute, chargeback, or warranty callback.",
         ]},
         { n: "03", title: "Who processes it", body: [
-          "Stripe — card checkout and payouts. Calendly — appointment booking. The host that serves the site. Google Fonts — typefaces. Email to ops@seraphtek.com and, for Keel consultations you choose to mail, hello@keel.studio.",
+          "Stripe — card checkout and payouts. Calendly — appointment booking. The host that serves the site. Google Fonts — typefaces. Email to ops@seraphtek.com and, for Automation consultations you choose to mail, hello@keel.studio.",
           "Remote-support tools used during a session are installed with your consent and removed after unless you ask to leave them.",
           "We do not sell, rent, or trade personal information. We do not run third-party advertising pixels on this site.",
         ]},
         { n: "04", title: "Cookies and the desk chat", body: [
           "The public pages do not require an account. Booking and paying happen on Calendly and Stripe, which set their own cookies on their domains.",
           "The floating desk chat sends the message you type to the assistant so it can answer from the published rates. Do not put secrets, card numbers, or customer lists in the chat.",
-          "Request drafts and the Keel form are stored in this browser (keys such as seraphtek-requests and keel-consult). They are not sent to a Keel server, because this version has no form backend. Choosing “Open in mail” or “Submit request” hands the text to whatever mail application you use.",
+          "Request drafts and the Automation form are stored in this browser (keys such as seraphtek-requests and keel-consult). They are not sent to a Automation server, because this version has no form backend. Choosing “Open in mail” or “Submit request” hands the text to whatever mail application you use.",
         ]},
         { n: "05", title: "Retention", body: [
           "Invoices, work logs, and prepaid balances: at least 7 years (tax and dispute records).",
@@ -48,7 +48,7 @@ export const Route = createFileRoute("/legal/privacy")({
           "We use TLS on this site, Stripe for cards, and limited access to the operations mailbox. No operator can promise that a transmission is never intercepted.",
           "We operate in New England. Vendors may process data in other U.S. states.",
         ]},
-        { n: "08", title: "Keel workflows", body: [
+        { n: "08", title: "Automation workflows", body: [
           "This page is not a customer data-processing agreement. That document is written per client before any workflow goes live.",
           "Client workflows, once they exist, are a different system. Credentials belong in the automation host’s secret store, not in the browser. Message content is limited to what the workflow needs. Retention of execution logs follows the hosting plan and is written into the client scope.",
           "Customer lists are not sold. hello@keel.studio is provisional until a domain is registered.",

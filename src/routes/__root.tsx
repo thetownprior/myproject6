@@ -3,7 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Seraphtek · Keel";
+const APP_NAME = "Seraphtek · Automation";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Seraphtek keeps systems running across New England. Keel texts back the call a shop missed. Clear prices. One desk.",
+          "Seraphtek keeps systems running across New England. Automation texts back the call a shop missed. Clear prices. One desk.",
       },
       { name: "theme-color", content: "#07080a" },
     ],

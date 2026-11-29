@@ -14,7 +14,7 @@ export function DeskChat() {
     {
       role: "assistant",
       content:
-        "Desk for Seraphtek and Keel. Ask about a home rate, a shop job, or the missed-call text. I will not give investment advice.",
+        "Desk for Seraphtek and Automation. Ask about a home rate, a shop job, or the missed-call text. I will not give investment advice.",
     },
   ]);
 
@@ -49,7 +49,7 @@ export function DeskChat() {
           <header className="flex items-center justify-between border-b border-line px-4 py-3">
             <div>
               <p className="text-sm font-medium">Desk</p>
-              <p className="text-xs text-mist">Seraphtek · Keel</p>
+              <p className="text-xs text-mist">Seraphtek · Automation</p>
             </div>
             <button type="button" className="grid size-11 place-items-center" aria-label="Close chat" onClick={() => setOpen(false)}>
               <X className="size-5" />

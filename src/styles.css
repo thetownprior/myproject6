@@ -11,9 +11,9 @@
   --color-muted: #9ba8ae;
   --color-mist: #9ba8ae;
   --color-subtle: #68757c;
-  --color-signal: #8fe0ef;
+  --color-signal: #9be5ef;
   --color-brass: #8fe0ef;
-  --color-keel: #c45535;
+  --color-keel: #d06a4c;
   --color-paper: #f2eee6;
   --color-paper-ink: #171719;
   --color-paper-mute: #6d6a65;
@@ -37,7 +37,7 @@
   --copy-subtle: #68757c;
   --border: rgba(238, 243, 244, 0.13);
   --border-strong: rgba(238, 243, 244, 0.23);
-  --accent: #8fe0ef;
+  --accent: #9be5ef;
   --accent-ink: #081014;
   --motion-quick: 150ms;
   --motion-fast: 250ms;
@@ -93,10 +93,10 @@
     z-index: -1;
     pointer-events: none;
     background-image: linear-gradient(rgba(143, 224, 239, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(143, 224, 239, 0.035) 1px, transparent 1px);
-    background-size: 72px 72px;
+    background-size: 96px 96px;
     mask-image: linear-gradient(to bottom, black, transparent 78%);
     content: "";
-    opacity: 0.7;
+    opacity: 0.32;
   }
 
   .noise { position: relative; isolation: isolate; }
@@ -111,7 +111,7 @@
     mix-blend-mode: soft-light;
   }
 
-  .section-shell { margin-inline: auto; width: min(100% - 2rem, 72rem); }
+  .section-shell { margin-inline: auto; width: min(100% - 2rem, 70rem); }
 
   .eyebrow {
     color: var(--accent);
@@ -165,13 +165,13 @@
 
   .button-primary, .button-secondary, .button-quiet {
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: 3rem;
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
     border-radius: 999px;
-    padding: 0.7rem 1rem;
-    font-size: 0.82rem;
+    padding: 0.82rem 1.15rem;
+    font-size: 0.86rem;
     font-weight: 600;
     line-height: 1;
     transition: transform var(--motion-quick) ease, background-color var(--motion-quick) ease, border-color var(--motion-quick) ease, color var(--motion-quick) ease, box-shadow var(--motion-quick) ease;
@@ -192,7 +192,7 @@
   .tab-row { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: none; }
   .tab-row::-webkit-scrollbar { display: none; }
   .tab-button {
-    min-height: 2.75rem;
+    min-height: 3rem;
     flex: 0 0 auto;
     border: 1px solid var(--border);
     border-radius: 999px;

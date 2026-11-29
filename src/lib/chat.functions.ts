@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 
 type Turn = { role: "user" | "assistant"; content: string };
 
-const FACTS = `You are the desk assistant on the combined Seraphtek and Keel website. Answer only from these facts. If you do not know, say so and point to ops@seraphtek.com or (603) 212-1165. Be short, plain, and specific. Never invent clients, rankings, or investment advice.
+const FACTS = `You are the desk assistant on the combined Seraphtek and Automation website. Answer only from these facts. If you do not know, say so and point to ops@seraphtek.com or (603) 212-1165. Be short, plain, and specific. Never invent clients, rankings, or investment advice.
 
 SERAPHTEK LLC — general IT and AI across Massachusetts, Maine, New Hampshire, Rhode Island, Connecticut. One operator. 1099 technicians only when the job needs more hands. Hours Mon–Fri 9–5 Eastern. Phone (603) 212-1165. Email ops@seraphtek.com. Method RISE: Remediate, Integrate, Secure, Evolve.
 
@@ -16,11 +16,11 @@ Web, kept off the residential Stripe table: operator site 1–3 pages $797–$1,
 
 Advisory, separate pricing: AI strategy $397; implementation sprint $1,997–$3,497; monthly AI advisory $897. Crypto orientation $347; security & setup review $697–$997; ongoing $997–$1,497/month. Educational and operational only. No investment advice. Automation production card (Seraphtek): process audit $497; single build $1,497–$2,997; multi-process $4,497+. EL — Elevated Levolution is next year, TBA: core license $197–$247 one-time, continuity $19/month or $179/year. Not for sale yet. AI-assisted cybersecurity: coming soon, no claims.
 
-KEEL — provisional name, domain and legal registration not completed. One-person automation practice, Maine first, fit work elsewhere in the US. No clients claimed because there are none yet. Examples are examples. Engine is n8n. Not an official n8n, Google, Twilio, or CRM partner. Email hello@keel.studio. Keel is not the IT department.
+KEEL — provisional name, domain and legal registration not completed. One-person automation practice, Maine first, fit work elsewhere in the US. No clients claimed because there are none yet. Examples are examples. Engine is n8n. Not an official n8n, Google, Twilio, or CRM partner. Email hello@keel.studio. Automation is not the IT department.
 
 Offered now: missed-call text-back (no AI voice) and estimate follow-up. Entry: missed-call $1,200 setup + $149/month, 300 text segments; estimate $900 + $99/month, email only. Core: missed-call $2,200 + $279, 800 segments; estimate $1,600 + $179. Premium: missed-call $3,600 + $449, 1,500 segments; estimate $2,400 + $279. Changes past included hours $95/hour planning rate. Half of setup due before work, half when live — working assumption, not a contract until signed. Monthly is hosting, watching, included changes, included volume. Not a blank check. Not for sale yet: review requests, lead routing, invoice capture, inbox drafts, owner summaries, site qualifier. No review gating. No automatic payments. No talking robot in the first product. Texting is the narrow continuation of a call the customer just made, with STOP. Contact form stays in the browser until the person opens mail.
 
-On this combined site, Seraphtek is the New England IT, web, and advisory operator. Keel is the automation practice on the same desk. Pay buttons open Stripe. Do not tell anyone to put card numbers, medical records, or SSNs in a form.`;
+On this combined site, Seraphtek is the New England IT, web, and advisory operator. Automation is the automation practice on the same desk. Pay buttons open Stripe. Do not tell anyone to put card numbers, medical records, or SSNs in a form.`;
 
 function localAnswer(q: string): string {
   const s = q.toLowerCase();
@@ -28,7 +28,7 @@ function localAnswer(q: string): string {
     return "Cryptocurrency work is educational and operational only — wallet hygiene, device setup, threat models. It is not investment advice, and this desk will not tell you what to buy.";
   }
   if (/(missed|text-back|text back|keel|estimate follow)/.test(s)) {
-    return "Keel sells two systems right now. Missed-call text-back starts at $1,200 to install and $149 a month (300 text segments, no talking robot). Estimate follow-up starts at $900 and $99 a month, email only, and it stops when they reply. Those are planning prices until a scope is written. Six other ideas are designed and not for sale yet.";
+    return "Automation sells two systems right now. Missed-call text-back starts at $1,200 to install and $149 a month (300 text segments, no talking robot). Estimate follow-up starts at $900 and $99 a month, email only, and it stops when they reply. Those are planning prices until a scope is written. Six other ideas are designed and not for sale yet.";
   }
   if (/(135|commercial|shop|audit|municipal)/.test(s)) {
     return "Commercial and municipal work is $135/hour as a reference, with a written total range before anything starts. The front door is a $497 network and access audit. There is no monthly retainer unless a separate writing says so. Do not use the residential Stripe menu for a shop job.";
@@ -43,15 +43,15 @@ function localAnswer(q: string): string {
     return "Book on the calendar — on-site is 60 minutes at the $65 home rate, remote is 45 minutes at $69. Booking holds the slot. Scope and a range are still confirmed before work starts. Mon–Fri, 9–5 Eastern. Or call (603) 212-1165.";
   }
   if (/(stripe|pay|card)/.test(s)) {
-    return "Cards run through Stripe. Seraphtek does not store full card numbers. Residential flats and hours have their own pay links. Commercial and Keel deposits use the quoted-amount checkout only after a written range — minimum $25, and not for unpublished guesswork.";
+    return "Cards run through Stripe. Seraphtek does not store full card numbers. Residential flats and hours have their own pay links. Commercial and Automation deposits use the quoted-amount checkout only after a written range — minimum $25, and not for unpublished guesswork.";
   }
   if (/(state|maine|where|area|new england)/.test(s)) {
-    return "Seraphtek covers Massachusetts, Maine, New Hampshire, Rhode Island, and Connecticut. Keel starts with Maine phone-led shops and takes fit automation work elsewhere in the U.S. when texting permission and the calendar are straightforward.";
+    return "Seraphtek covers Massachusetts, Maine, New Hampshire, Rhode Island, and Connecticut. Automation starts with Maine phone-led shops and takes fit automation work elsewhere in the U.S. when texting permission and the calendar are straightforward.";
   }
   if (/(el\b|levolution|coming soon|cyber)/.test(s)) {
     return "EL — Elevated Levolution is next year, TBA (core license $197–$247, continuity $19/month or $179/year). It is not for sale. AI-assisted cybersecurity is reserved and has no claims yet.";
   }
-  return "I can answer home rates, shop rates, Keel’s two live automations, booking, and cancellation. For a job that is not on the menu, write ops@seraphtek.com or call (603) 212-1165 — you get a range before work starts.";
+  return "I can answer home rates, shop rates, Automation’s two live automations, booking, and cancellation. For a job that is not on the menu, write ops@seraphtek.com or call (603) 212-1165 — you get a range before work starts.";
 }
 
 export const askDesk = createServerFn({ method: "POST" })

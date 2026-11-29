@@ -20,17 +20,17 @@ function Page() {
           </div>
         </section>
         <section className="rounded-3xl bg-paper p-5 text-paper-ink">
-          <p className="text-xs tracking-[0.16em] text-keel uppercase">Keel</p>
+          <p className="text-xs tracking-[0.16em] text-keel uppercase">Automation</p>
           <h2 className="display mt-3 text-3xl">Tell us the missed call or the quiet estimate.</h2>
           <p className="mt-3 text-sm text-paper-mute">This form does not deliver itself to an inbox. Saving stores a copy in this browser. Open in mail uses your own email app. Until a mailbox is connected, that is the whole path.</p>
-          <KeelForm />
+          <AutomationForm />
         </section>
       </main>
     </Shell>
   );
 }
 
-function KeelForm() {
+function AutomationForm() {
   const [status, setStatus] = useState("");
   function save(openMail: boolean, form: HTMLFormElement) {
     const data = new FormData(form);
@@ -50,7 +50,7 @@ function KeelForm() {
       const body = encodeURIComponent(
         `Name: ${payload.name}\nBusiness: ${payload.business}\nTown: ${payload.town}\nPhone or email: ${payload.reach}\nWhat hurts: ${payload.hurt}\n\n${payload.week}`,
       );
-      window.location.href = `mailto:${KEEL_MAIL}?subject=${encodeURIComponent("Keel consultation")}&body=${body}`;
+      window.location.href = `mailto:${KEEL_MAIL}?subject=${encodeURIComponent("Automation consultation")}&body=${body}`;
     }
   }
   return (

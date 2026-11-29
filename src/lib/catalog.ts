@@ -189,8 +189,8 @@ export const HOME_NEEDS_WIDE = [
   "AEO — Answer Engine Optimization",
   "Site + Findable (web + SEO + AEO)",
   "AI / Automation / Crypto advisory",
-  "Keel — Missed-call text-back",
-  "Keel — Estimate follow-up",
+  "Automation — Missed-call text-back",
+  "Automation — Estimate follow-up",
 ];
 
 export const KEEL_OFFERS = [
@@ -271,7 +271,7 @@ export const WALK = [
 ];
 
 export const KEEL_FAQ = [
-  ["Are these prices what businesses usually pay?", "No. They are Keel’s planning prices. Public agency prices online in 2026 range from a few hundred dollars for a single workflow to several thousand. That spread is not a verified average of closed sales."],
+  ["Are these prices what businesses usually pay?", "No. They are Automation’s planning prices. Public agency prices online in 2026 range from a few hundred dollars for a single workflow to several thousand. That spread is not a verified average of closed sales."],
   ["Will a robot answer my phone?", "Not in the first product. A missed call gets a text. A person confirms the appointment. Voice agents add recording, consent, and per-minute cost, and they wait."],
   ["Can you text my customers?", "A single text continuing a call the customer just made is the narrow product. Marketing sequences need permission you can show. Promotional blasts are out of scope. This is not legal advice; a campaign still needs a proper texting registration with the carrier."],
   ["Can you get me more five-star reviews?", "Not by asking only happy people, and not by offering a discount for a review. Google’s Maps policy prohibits both. That service is not sold yet, and when it is, every completed job is asked the same way."],
@@ -287,7 +287,7 @@ export const SHOP_FAQ = [
   ["Do prepaid hour blocks apply to commercial work?", "No, not by default. The $550 / 5-hour and $1,050 / 10-hour blocks are a standing residential buffer. They apply to a commercial job only when the written range for that job says so. They are not a retainer, not transferable, and unused hours expire 12 months after purchase."],
   ["Do you work on POS systems?", "Yes. Toast, Clover, Square, and Lightspeed-class cutover — registers, receipt printers, cash drawers, payment terminals, and payment-network isolation so POS is not on guest Wi-Fi. Seraphtek is not the merchant of record and does not perform PCI QSA audits. Payment-card, medical, or student data jobs need a written addendum before work starts."],
   ["Do you configure firewalls and Cradlepoint?", "Yes. Firewall install or rebuild on UniFi, SonicWall, FortiGate, Meraki, and pfSense / OPNsense, plus Cradlepoint IBR / E300-class SIM, APN, primary LTE or failover, and dual-WAN."],
-  ["Which states do you cover?", "Massachusetts, Maine, New Hampshire, Rhode Island, and Connecticut. Travel inside the zone confirmed at booking is included in the hourly rate. Travel outside that zone is quoted before the truck rolls. Keel takes fit automation work elsewhere in the United States when the phone system, calendar, and permission to text are straightforward."],
+  ["Which states do you cover?", "Massachusetts, Maine, New Hampshire, Rhode Island, and Connecticut. Travel inside the zone confirmed at booking is included in the hourly rate. Travel outside that zone is quoted before the truck rolls. Automation takes fit automation work elsewhere in the United States when the phone system, calendar, and permission to text are straightforward."],
   ["Who actually shows up on site?", "One operator. 1099 technicians only when the job needs more hands. The person who books or pays must have authority to bind the firm."],
   ["What are the hours and cancellation rules?", "Published hours are Eastern Time, Monday–Friday, 9:00–17:00, unless we agree otherwise. After-hours and weekend work is quoted first. On-site: cancel or reschedule at least 24 hours ahead or the one-hour minimum may be charged. Remote: at least 2 hours, or the session may be charged. If Seraphtek cancels, you are not charged for the unused slot."],
 ] as const;

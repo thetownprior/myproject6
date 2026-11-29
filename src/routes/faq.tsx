@@ -12,7 +12,7 @@ function Page() {
         <p className="text-xs tracking-[0.16em] text-signal uppercase">FAQ</p>
         <h1 className="display mt-3 text-4xl">Before you write.</h1>
         <p className="mt-3 text-sm text-mist">Short answers. Where the law is involved, treat them as a description of the product boundary, not as advice for your business.</p>
-        <h2 className="mt-10 font-medium">Keel</h2>
+        <h2 className="mt-10 font-medium">Automation</h2>
         <div className="mt-3"><Faq items={KEEL_FAQ} /></div>
         <h2 className="mt-10 font-medium">Seraphtek commercial</h2>
         <div className="mt-3"><Faq items={SHOP_FAQ} /></div>
