@@ -1,0 +1,55 @@
+name: GitHub Pages bridge
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Pages entry
+        run: |
+          mkdir -p _site
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1">
+              <meta http-equiv="refresh" content="0;url=https://myproject6-delta.vercel.app/">
+              <title>Seraphtek</title>
+              <script>
+                const base = "https://myproject6-delta.vercel.app";
+                const path = location.pathname.replace(/^\/myproject6/, "") || "/";
+                location.replace(base + path + location.search + location.hash);
+              </script>
+            </head>
+            <body>
+              <p>Opening Seraphtek… <a href="https://myproject6-delta.vercel.app/">Continue to the website</a>.</p>
+            </body>
+          </html>
+          HTML
+          cp _site/index.html _site/404.html
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
